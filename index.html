@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ของน่าใช้ ราคาจับต้องได้</title>
+<style>
+  :root{--bg:#f6f2ec;--card:#fff;--ink:#1d1814;--sub:#6f655c;--line:#e6ded4;--accent:#e8590c;--no:#1d1814}
+  @media (prefers-color-scheme:dark){:root{--bg:#141210;--card:#1f1c19;--ink:#f3eee8;--sub:#a99e93;--line:#2e2924;--no:#f3eee8}}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Noto Sans Thai","Leelawadee UI",sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:560px;margin:0 auto;padding:28px 16px 48px}
+  h1{font-size:24px;line-height:1.3}
+  .sub{color:var(--sub);margin-top:4px;font-size:15px}
+  .find{position:sticky;top:0;z-index:2;background:var(--bg);padding:16px 0 12px}
+  .find input{width:100%;font:inherit;font-size:17px;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+  .find input:focus{outline:none;border-color:var(--accent)}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .item{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:inherit;text-decoration:none}
+  .item:active{transform:scale(.99)}
+  .no{flex:none;min-width:40px;height:40px;padding:0 6px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--bg);background:var(--no);font-variant-numeric:tabular-nums}
+  img,.ph{flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--line)}
+  .txt{flex:1;min-width:0;display:flex;flex-direction:column}
+  .txt b{font-weight:600;font-size:15.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .txt small{color:var(--sub);font-size:13.5px;margin-top:2px}
+  .go{flex:none;padding:8px 14px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:14px}
+  .hit{outline:3px solid var(--accent);outline-offset:2px}
+  .empty{color:var(--sub);text-align:center;padding:24px}
+  footer{margin-top:28px;color:var(--sub);font-size:12.5px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+  <h1>ของน่าใช้ ราคาจับต้องได้</h1>
+  <p class="sub">รวมลิงก์สินค้าทุกชิ้นจากคลิป — หาจากเบอร์ในคลิปได้เลย</p>
+  <div class="find"><input type="search" inputmode="search" placeholder="พิมพ์เบอร์จากคลิป เช่น 12 หรือชื่อของ" aria-label="ค้นหาเบอร์หรือชื่อสินค้า" autocomplete="off"></div>
+  <div class="list">
+    <a class="item" href="https://s.shopee.co.th/1qdZpfdQxQ" rel="sponsored nofollow noopener" target="_blank" data-no="1" data-name="oriental princess สเปรย์ฉีดผ้า">
+      <span class="no">1</span>
+      <img src="https://down-th.img.susercontent.com/file/th-11134207-7rasc-m9ihevc5hy3y17" alt="" loading="lazy" width="88" height="88">
+      <span class="txt">
+        <b>Oriental Princess สเปรย์ฉีดผ้า</b>
+        <small>206 บาท · ขายแล้ว 80,000+</small>
+      </span>
+      <span class="go">ดู</span>
+    </a></div>
+  <p class="empty" hidden>ไม่เจอเบอร์นี้ ลองพิมพ์ชื่อของแทน</p>
+  <footer>#โฆษณา ลิงก์ทั้งหมดเป็นลิงก์ Affiliate ของ Shopee — คุณจ่ายราคาเท่าเดิม เราได้ค่าคอมมิชชันเล็กน้อยจาก Shopee
+  · ข้อมูลราคาและยอดขาย ณ วันที่ทำคลิป ราคาจริงดูในหน้า Shopee · ยังไม่ได้ลองใช้เองทุกชิ้น เลือกจากยอดขายและรีวิว</footer>
+</main>
+<script>
+  // พิมพ์เบอร์ = เลื่อนไปชิ้นนั้นทันที · พิมพ์ชื่อ = กรอง
+  var input = document.querySelector('input'), items = [].slice.call(document.querySelectorAll('.item')), none = document.querySelector('p.empty[hidden]');
+  input.addEventListener('input', function () {
+    var v = input.value.trim().toLowerCase(), shown = 0;
+    items.forEach(function (el) {
+      el.classList.remove('hit');
+      var ok = !v || (/^\d+$/.test(v) ? el.dataset.no === v : el.dataset.name.indexOf(v) > -1);
+      el.hidden = !ok; if (ok) shown++;
+      if (ok && /^\d+$/.test(v)) el.classList.add('hit');
+    });
+    if (none) none.hidden = shown > 0;
+  });
+  var m = location.hash.match(/^#(\d+)$/);
+  if (m) { input.value = m[1]; input.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>
